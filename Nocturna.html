@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nocturna | Scent of the Universe</title>
+
+<style>
+
+/* =========================================================
+   NOCTURNA — LUXURY PERFUME WEBSITE
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #050505;
+    --black2: #0b0b0b;
+    --panel: #101010;
+    --gold: #d4af37;
+    --gold-light: #f0d477;
+    --white: #f5f1e8;
+    --gray: #999;
+    --dark-gray: #555;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: Georgia, "Times New Roman", serif;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5%;
+
+    background: rgba(5,5,5,0.94);
+
+    border-bottom: 1px solid rgba(212,175,55,0.25);
+
+    backdrop-filter: blur(15px);
+
+    z-index: 9999;
+}
+
+
+/* LOGO IMAGE */
+
+.nav-logo {
+    height: 48px;
+    width: auto;
+
+    object-fit: contain;
+
+    cursor: pointer;
+}
+
+
+/* NAVIGATION LINKS */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-btn {
+    border: none;
+    background: none;
+
+    color: #888;
+
+    cursor: pointer;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    color: var(--gold);
+}
+
+.nav-btn.active {
+    color: var(--gold);
+}
+
+
+/* CART */
+
+.cart-btn {
+    border: 1px solid var(--gold);
+
+    padding: 10px 17px;
+
+    color: var(--gold);
+}
+
+.cart-btn:hover {
+    background: var(--gold);
+    color: #050505;
+}
+
+
+/* =========================================================
+   SCREEN SYSTEM
+========================================================= */
+
+.screen {
+    position: absolute;
+
+    top: 78px;
+    left: 0;
+
+    width: 100%;
+    height: calc(100vh - 78px);
+
+    display: none;
+
+    overflow-y: auto;
+
+    animation: fadeScreen 0.4s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeScreen {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   HOME
+========================================================= */
+
+#home {
+    background:
+        radial-gradient(
+            circle at 25% 50%,
+            rgba(212,175,55,0.10),
+            transparent 35%
+        ),
+        #050505;
+}
+
+
+/* HERO LAYOUT */
+
+.hero {
+    min-height: 100%;
+
+    display: grid;
+
+    grid-template-columns: 45% 55%;
+
+    align-items: center;
+}
+
+
+/* LEFT HERO */
+
+.hero-content {
+    padding: 60px 7% 60px 10%;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+.hero-small {
+    color: var(--gold);
+
+    font-family: Arial, sans-serif;
+
+    font-size: 12px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 20px;
+}
+
+.hero-logo {
+    width: 300px;
+    max-width: 90%;
+
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    color: var(--gold);
+
+    font-size: clamp(55px, 7vw, 95px);
+
+    font-weight: 400;
+
+    letter-spacing: 12px;
+
+    line-height: 0.95;
+
+    margin-bottom: 25px;
+}
+
+.hero-line {
+    width: 220px;
+
+    height: 1px;
+
+    background: var(--gold);
+
+    margin-bottom: 25px;
+}
+
+.hero-tagline {
+    color: #ddd;
+
+    font-size: 14px;
+
+    letter-spacing: 6px;
+
+    margin-bottom: 15px;
+}
+
+.niece-tagline {
+    color: #999;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 14px;
+
+    font-style: italic;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 30px;
+}
+
+.niece-tagline span {
+    color: var(--gold);
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+}
+
+.hero-description {
+    max-width: 530px;
+
+    color: #888;
+
+    font-family: Arial, sans-serif;
+
+    line-height: 1.8;
+
+    margin-bottom: 32px;
+}
+
+
+/* HERO BUTTON */
+
+.primary-btn {
+    padding: 15px 34px;
+
+    border: 1px solid var(--gold);
+
+    background: transparent;
+
+    color: var(--gold);
+
+    font-family: Georgia, serif;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: var(--gold);
+
+    color: #050505;
+}
+
+
+/* =========================================================
+   HERO IMAGE
+========================================================= */
+
+.hero-image-container {
+    height: 100%;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.hero-image-container::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #050505 0%,
+            transparent 25%
+        ),
+        linear-gradient(
+            0deg,
+            #050505 0%,
+            transparent 25%
+        );
+
+    pointer-events: none;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    display: block;
+
+    filter: brightness(0.82);
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.page-header {
+    text-align: center;
+
+    padding: 60px 20px 45px;
+}
+
+.page-header h1 {
+    color: var(--gold);
+
+    font-size: 42px;
+
+    font-weight: 400;
+
+    letter-spacing: 6px;
+}
+
+.page-header p {
+    color: #777;
+
+    font-family: Arial, sans-serif;
+
+    margin-top: 12px;
+}
+
+
+/* =========================================================
+   COLLECTION
+========================================================= */
+
+.products {
+    max-width: 1100px;
+
+    margin: 0 auto 80px;
+
+    padding: 0 30px;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 40px;
+}
+
+.product-card {
+    position: relative;
+
+    background:
+        linear-gradient(
+            145deg,
+            #131313,
+            #070707
+        );
+
+    border: 1px solid rgba(212,175,55,0.3);
+
+    padding: 45px 35px;
+
+    text-align: center;
+
+    transition: 0.4s;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+
+    border-color: var(--gold);
+
+    box-shadow:
+        0 25px 70px rgba(212,175,55,0.12);
+}
+
+
+/* PRODUCT LABEL */
+
+.product-label {
+    position: absolute;
+
+    top: 20px;
+    left: 20px;
+
+    color: var(--gold);
+
+    font-family: Arial, sans-serif;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+
+/* BOTTLE */
+
+.bottle {
+    width: 175px;
+    height: 255px;
+
+    margin: 50px auto 55px;
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.07),
+            transparent 18%,
+            transparent 82%,
+            rgba(255,255,255,0.07)
+        ),
+        #080808;
+
+    border: 2px solid #b99528;
+
+    border-radius: 10px;
+
+    box-shadow:
+        inset 0 0 35px rgba(212,175,55,0.13),
+        0 20px 45px rgba(0,0,0,0.7);
+}
+
+
+/* CAP */
+
+.bottle::before {
+    content: "";
+
+    position: absolute;
+
+    top: -46px;
+
+    width: 135px;
+    height: 44px;
+
+    background: #090909;
+
+    border: 2px solid #b99528;
+
+    border-bottom: none;
+
+    border-radius: 10px 10px 0 0;
+}
+
+
+/* BOTTLE LOGO */
+
+.bottle-logo {
+    width: 70px;
+
+    margin-bottom: 12px;
+}
+
+
+/* BOTTLE TEXT */
+
+.bottle-brand {
+    color: var(--gold);
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+}
+
+.bottle-name {
+    margin-top: 17px;
+
+    font-size: 20px;
+}
+
+.bottle-type {
+    margin-top: 7px;
+
+    color: #777;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+
+/* PRODUCT TEXT */
+
+.product-card h2 {
+    color: var(--gold);
+
+    font-size: 29px;
+
+    font-weight: 400;
+}
+
+.product-description {
+    max-width: 400px;
+
+    margin: 15px auto 25px;
+
+    color: #888;
+
+    font-family: Arial, sans-serif;
+
+    line-height: 1.7;
+}
+
+.price {
+    color: white;
+
+    font-size: 24px;
+
+    margin-bottom: 20px;
+}
+
+.buy-btn {
+    padding: 13px 32px;
+
+    background: transparent;
+
+    border: 1px solid var(--gold);
+
+    color: var(--gold);
+
+    cursor: pointer;
+
+    font-family: Georgia, serif;
+
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+}
+
+.buy-btn:hover {
+    background: var(--gold);
+
+    color: #050505;
+}
+
+
+/* =========================================================
+   WHY NOCTURNA
+========================================================= */
+
+.features {
+    max-width: 1100px;
+
+    margin: 0 auto 70px;
+
+    padding: 0 30px;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+.feature {
+    padding: 35px 25px;
+
+    text-align: center;
+
+    border: 1px solid #222;
+
+    transition: 0.3s;
+}
+
+.feature:hover {
+    border-color: var(--gold);
+
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    color: var(--gold);
+
+    font-size: 32px;
+
+    margin-bottom: 18px;
+}
+
+.feature h2 {
+    font-size: 19px;
+
+    font-weight: 400;
+
+    margin-bottom: 13px;
+}
+
+.feature p {
+    color: #888;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   STORY
+========================================================= */
+
+.story-wrapper {
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    padding: 0 30px 80px;
+
+    text-align: center;
+}
+
+.story-quote {
+    color: var(--gold);
+
+    font-size: 32px;
+
+    line-height: 1.5;
+
+    margin-bottom: 35px;
+}
+
+.story-wrapper p {
+    color: #999;
+
+    font-family: Arial, sans-serif;
+
+    line-height: 2;
+
+    margin-bottom: 20px;
+}
+
+.story-gold {
+    color: var(--gold);
+
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   OFFERS
+========================================================= */
+
+.offer-wrapper {
+    min-height: calc(100% - 180px);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 30px;
+}
+
+.offer-box {
+    max-width: 850px;
+
+    width: 100%;
+
+    padding: 70px 40px;
+
+    text-align: center;
+
+    border: 1px solid var(--gold);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(212,175,55,0.14),
+            transparent 65%
+        );
+
+    box-shadow:
+        0 20px 80px rgba(212,175,55,0.05);
+}
+
+.offer-number {
+    color: var(--gold);
+
+    font-size: 90px;
+
+    line-height: 1;
+
+    margin-bottom: 15px;
+}
+
+.offer-title {
+    font-size: 31px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+}
+
+.offer-box p {
+    color: #888;
+
+    font-family: Arial, sans-serif;
+
+    line-height: 1.7;
+
+    max-width: 550px;
+
+    margin: auto;
+}
+
+.offer-note {
+    color: var(--gold);
+
+    font-family: Arial, sans-serif;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    margin: 25px 0;
+}
+
+
+/* =========================================================
+   CART
+========================================================= */
+
+.cart-wrapper {
+    max-width: 850px;
+
+    margin: auto;
+
+    padding: 0 30px 80px;
+}
+
+.cart-list {
+    border-top: 1px solid #222;
+}
+
+.cart-item {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 25px;
+
+    border-bottom: 1px solid #222;
+}
+
+.cart-item h3 {
+    color: var(--gold);
+
+    font-weight: 400;
+}
+
+.cart-item small {
+    color: #555;
+
+    font-family: Arial, sans-serif;
+}
+
+.remove-btn {
+    padding: 7px 13px;
+
+    border: 1px solid #444;
+
+    background: transparent;
+
+    color: #777;
+
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    border-color: var(--gold);
+
+    color: var(--gold);
+}
+
+.cart-total {
+    text-align: right;
+
+    margin-top: 30px;
+
+    line-height: 1.8;
+
+    font-family: Arial, sans-serif;
+}
+
+.checkout-btn {
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 17px;
+
+    background: var(--gold);
+
+    border: none;
+
+    color: #050505;
+
+    cursor: pointer;
+
+    font-family: Georgia, serif;
+
+    letter-spacing: 2px;
+}
+
+.cart-empty {
+    text-align: center;
+
+    padding: 90px 20px;
+
+    color: #666;
+
+    font-family: Arial, sans-serif;
+
+    line-height: 1.8;
+}
+
+.demo-text {
+    text-align: center;
+
+    color: #444;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 11px;
+
+    margin-top: 20px;
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+    position: fixed;
+
+    left: 50%;
+    bottom: 30px;
+
+    transform:
+        translateX(-50%)
+        translateY(100px);
+
+    padding: 14px 25px;
+
+    background: #111;
+
+    border: 1px solid var(--gold);
+
+    color: var(--gold);
+
+    font-family: Arial, sans-serif;
+
+    opacity: 0;
+
+    transition: 0.35s;
+
+    z-index: 10000;
+}
+
+.toast.show {
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width: 900px) {
+
+    nav {
+        padding: 0 3%;
+    }
+
+    .nav-logo {
+        height: 38px;
+    }
+
+    .navigation {
+        gap: 12px;
+    }
+
+    .nav-btn {
+        font-size: 9px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        padding: 50px 8%;
+        text-align: center;
+    }
+
+    .hero-line {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image-container {
+        display: none;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<nav>
+
+    <img
+        src="NieceLogo.png"
+        class="nav-logo"
+        onclick="showScreen('home')"
+        alt="Nocturna Logo">
+
+
+    <div class="navigation">
+
+        <button
+            class="nav-btn active"
+            onclick="showScreen('home', this)">
+            HOME
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="showScreen('collection', this)">
+            COLLECTION
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="showScreen('why', this)">
+            WHY NOCTURNA
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="showScreen('story', this)">
+            OUR STORY
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="showScreen('offers', this)">
+            OFFERS
+        </button>
+
+        <button
+            class="nav-btn cart-btn"
+            onclick="showScreen('cart', this)">
+            🛒 CART
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<section
+    class="screen active"
+    id="home">
+
+    <div class="hero">
+
+
+        <!-- LEFT -->
+
+        <div class="hero-content">
+
+            <div class="hero-small">
+                INTRODUCING
+            </div>
+
+
+            <img
+                src="NieceLogo.png"
+                class="hero-logo"
+                alt="Nocturna">
+
+
+            <h1 class="hero-title">
+                NOCTURNA
+            </h1>
+
+
+            <div class="hero-line"></div>
+
+
+            <div class="hero-tagline">
+                SCENT OF THE UNIVERSE
+            </div>
+
+
+            <div class="niece-tagline">
+
+                It's not just nice,
+                it's <span>NIECE.</span>
+
+            </div>
+
+
+            <p class="hero-description">
+
+                Discover a fragrance universe inspired
+                by the mystery of the night, celestial
+                elegance and unforgettable moments.
+
+            </p>
+
+
+            <button
+                class="primary-btn"
+                onclick="showScreen('collection')">
+
+                EXPLORE COLLECTION
+
+            </button>
+
+        </div>
+
+
+        <!-- RIGHT — LIL BRO IMAGE -->
+
+        <div class="hero-image-container">
+
+            <img
+                src="LilBro.png"
+                class="hero-image"
+                alt="Nocturna MoonScent Campaign">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     COLLECTION
+===================================================== -->
+
+<section
+    class="screen"
+    id="collection">
+
+
+    <div class="page-header">
+
+        <h1>
+            THE COLLECTION
+        </h1>
+
+        <p>
+            Two fragrances. One universe.
+        </p>
+
+    </div>
+
+
+    <div class="products">
+
+
+        <!-- MOONSCENT -->
+
+        <div class="product-card">
+
+            <div class="product-label">
+                FOR MEN
+            </div>
+
+
+            <div class="bottle">
+
+                <img
+                    src="NieceLogo.png"
+                    class="bottle-logo"
+                    alt="Nocturna">
+
+
+                <div class="bottle-brand">
+                    NOCTURNA
+                </div>
+
+
+                <div class="bottle-name">
+                    MoonScent
+                </div>
+
+
+                <div class="bottle-type">
+                    FOR MEN
+                </div>
+
+            </div>
+
+
+            <h2>
+                MoonScent
+            </h2>
+
+
+            <p class="product-description">
+
+                A sophisticated fragrance inspired
+                by moonlit nights, confidence and
+                timeless elegance.
+
+            </p>
+
+
+            <div class="price">
+                ₹2,499
+            </div>
+
+
+            <button
+                class="buy-btn"
+                onclick="addToCart('MoonScent')">
+
+                ADD TO CART
+
+            </button>
+
+        </div>
+
+
+        <!-- SAGGITARIUSSCENT -->
+
+        <div class="product-card">
+
+            <div class="product-label">
+                FOR WOMEN
+            </div>
+
+
+            <div class="bottle">
+
+                <img
+                    src="NieceLogo.png"
+                    class="bottle-logo"
+                    alt="Nocturna">
+
+
+                <div class="bottle-brand">
+                    NOCTURNA
+                </div>
+
+
+                <div class="bottle-name">
+                    SaggitariusScent
+                </div>
+
+
+                <div class="bottle-type">
+                    FOR WOMEN
+                </div>
+
+            </div>
+
+
+            <h2>
+                SaggitariusScent
+            </h2>
+
+
+            <p class="product-description">
+
+                A radiant celestial fragrance inspired
+                by the stars, designed to feel elegant,
+                graceful and unforgettable.
+
+            </p>
+
+
+            <div class="price">
+                ₹2,499
+            </div>
+
+
+            <button
+                class="buy-btn"
+                onclick="addToCart('SaggitariusScent')">
+
+                ADD TO CART
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     WHY NOCTURNA
+===================================================== -->
+
+<section
+    class="screen"
+    id="why">
+
+
+    <div class="page-header">
+
+        <h1>
+            WHY NOCTURNA?
+        </h1>
+
+        <p>
+            More than a fragrance.
+        </p>
+
+    </div>
+
+
+    <div class="features">
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ✦
+            </div>
+
+            <h2>
+                Premium Design
+            </h2>
+
+            <p>
+
+                A distinctive black and gold identity
+                created to make the bottle feel
+                luxurious from the first glance.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ◈
+            </div>
+
+            <h2>
+                Memorable Scents
+            </h2>
+
+            <p>
+
+                Fragrances designed around memorable
+                experiences rather than simply
+                smelling good.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ✧
+            </div>
+
+            <h2>
+                Stand Out
+            </h2>
+
+            <p>
+
+                A unique identity for people who want
+                their fragrance to be part of their
+                personality.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ★
+            </div>
+
+            <h2>
+                Celestial Inspiration
+            </h2>
+
+            <p>
+
+                Inspired by the moon, stars, night sky
+                and the endless universe.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ♢
+            </div>
+
+            <h2>
+                Two Experiences
+            </h2>
+
+            <p>
+
+                MoonScent and SaggitariusScent give
+                you two distinct fragrance experiences
+                under one brand.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ∞
+            </div>
+
+            <h2>
+                Made To Remember
+            </h2>
+
+            <p>
+
+                Nocturna is designed to create an
+                impression that stays with you.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div style="
+        text-align:center;
+        color:#888;
+        font-family:Arial,sans-serif;
+        font-style:italic;
+        padding-bottom:60px;
+    ">
+
+        It's not just nice,
+        it's <strong style="color:#d4af37;">NIECE.</strong>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     STORY
+===================================================== -->
+
+<section
+    class="screen"
+    id="story">
+
+
+    <div class="page-header">
+
+        <h1>
+            OUR STORY
+        </h1>
+
+        <p>
+            Where the night became a fragrance.
+        </p>
+
+    </div>
+
+
+    <div class="story-wrapper">
+
+
+        <div class="story-quote">
+
+            "Every night has a story.
+            Every story has a scent."
+
+        </div>
+
+
+        <p>
+
+            Nocturna was created around one simple
+            idea — fragrance should feel like an
+            experience.
+
+        </p>
+
+
+        <p>
+
+            Inspired by the mystery of the night sky,
+            Nocturna combines sophisticated design,
+            celestial inspiration and memorable
+            fragrances.
+
+        </p>
+
+
+        <p>
+
+            <span class="story-gold">
+                MoonScent
+            </span>
+
+            captures the confidence and mystery
+            of moonlit nights.
+
+        </p>
+
+
+        <p>
+
+            <span class="story-gold">
+                SaggitariusScent
+            </span>
+
+            represents the energy and brilliance
+            of the stars.
+
+        </p>
+
+
+        <p>
+
+            Together, they create one universe.
+
+        </p>
+
+
+        <div style="
+            width:220px;
+            height:1px;
+            background:#d4af37;
+            margin:35px auto;
+        "></div>
+
+
+        <div style="
+            color:#ddd;
+            letter-spacing:6px;
+            font-size:13px;
+        ">
+
+            SCENT OF THE UNIVERSE
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     OFFERS
+===================================================== -->
+
+<section
+    class="screen"
+    id="offers">
+
+
+    <div class="page-header">
+
+        <h1>
+            EXCLUSIVE OFFER
+        </h1>
+
+        <p>
+            Begin your journey into the Nocturna universe.
+        </p>
+
+    </div>
+
+
+    <div class="offer-wrapper">
+
+        <div class="offer-box">
+
+
+            <div class="offer-number">
+                60%
+            </div>
+
+
+            <div class="offer-title">
+                OFF YOUR FIRST ORDER
+            </div>
+
+
+            <p>
+
+                Your first journey into the Nocturna
+                universe comes with an exclusive
+                60% discount.
+
+            </p>
+
+
+            <div class="offer-note">
+
+                ✦ FIRST ORDER ONLY ✦
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                onclick="showScreen('collection')">
+
+                SHOP NOW
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CART
+===================================================== -->
+
+<section
+    class="screen"
+    id="cart">
+
+
+    <div class="page-header">
+
+        <h1>
+            YOUR CART
+        </h1>
+
+        <p>
+            Your selected Nocturna fragrances.
+        </p>
+
+    </div>
+
+
+    <div class="cart-wrapper">
+
+
+        <div
+            id="cartList"
+            class="cart-list">
+
+        </div>
+
+
+        <div
+            id="cartTotal"
+            class="cart-total">
+
+        </div>
+
+
+        <button
+            id="checkoutBtn"
+            class="checkout-btn"
+            onclick="checkout()"
+            style="display:none;">
+
+            PROCEED TO DEMO CHECKOUT
+
+        </button>
+
+
+        <div class="demo-text">
+
+            DEMONSTRATION WEBSITE ·
+            NO REAL PAYMENT WILL BE PROCESSED
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    id="toast"
+    class="toast">
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =========================================================
+   SCREEN SWITCHING
+========================================================= */
+
+function showScreen(id, button) {
+
+    document
+        .querySelectorAll(".screen")
+        .forEach(screen => {
+
+            screen.classList.remove("active");
+
+        });
+
+
+    document
+        .getElementById(id)
+        .classList.add("active");
+
+
+    document
+        .querySelectorAll(".nav-btn")
+        .forEach(btn => {
+
+            btn.classList.remove("active");
+
+        });
+
+
+    if (button) {
+
+        button.classList.add("active");
+
+    }
+
+
+    if (id === "cart") {
+
+        updateCart();
+
+    }
+
+}
+
+
+/* =========================================================
+   CART DATA
+========================================================= */
+
+let cart = [];
+
+
+/* =========================================================
+   ADD PRODUCT
+========================================================= */
+
+function addToCart(product) {
+
+    cart.push(product);
+
+    showToast(
+        product + " added to your cart."
+    );
+
+    updateCart();
+
+}
+
+
+/* =========================================================
+   UPDATE CART
+========================================================= */
+
+function updateCart() {
+
+    const list =
+        document.getElementById("cartList");
+
+    const total =
+        document.getElementById("cartTotal");
+
+    const checkout =
+        document.getElementById("checkoutBtn");
+
+
+    if (cart.length === 0) {
+
+        list.innerHTML = `
+
+            <div class="cart-empty">
+
+                Your cart is currently empty.
+
+                <br>
+
+                Discover the Nocturna collection
+                and find your signature scent.
+
+            </div>
+
+        `;
+
+        total.innerHTML = "";
+
+        checkout.style.display = "none";
+
+        return;
+
+    }
+
+
+    list.innerHTML = "";
+
+
+    cart.forEach((product,index) => {
+
+        const item =
+            document.createElement("div");
+
+
+        item.className =
+            "cart-item";
+
+
+        item.innerHTML = `
+
+            <div>
+
+                <h3>
+                    ${product}
+                </h3>
+
+                <small>
+                    NOCTURNA
+                </small>
+
+            </div>
+
+
+            <div>
+
+                ₹2,499
+
+                &nbsp;&nbsp;
+
+                <button
+                    class="remove-btn"
+                    onclick="removeItem(${index})">
+
+                    REMOVE
+
+                </button>
+
+            </div>
+
+        `;
+
+
+        list.appendChild(item);
+
+    });
+
+
+    const subtotal =
+        cart.length * 2499;
+
+
+    const discount =
+        subtotal * 0.60;
+
+
+    const finalTotal =
+        subtotal - discount;
+
+
+    total.innerHTML = `
+
+        <div style="color:#777;">
+
+            Subtotal:
+            ₹${subtotal.toLocaleString("en-IN")}
+
+        </div>
+
+
+        <div style="
+            color:#d4af37;
+            margin-top:5px;
+        ">
+
+            First-order discount:
+            -₹${discount.toLocaleString("en-IN")}
+
+        </div>
+
+
+        <div style="
+            font-size:24px;
+            margin-top:10px;
+        ">
+
+            Total:
+            ₹${finalTotal.toLocaleString("en-IN")}
+
+        </div>
+
+    `;
+
+
+    checkout.style.display = "block";
+
+}
+
+
+/* =========================================================
+   REMOVE
+========================================================= */
+
+function removeItem(index) {
+
+    cart.splice(index,1);
+
+    updateCart();
+
+}
+
+
+/* =========================================================
+   CHECKOUT
+========================================================= */
+
+function checkout() {
+
+    alert(
+
+        "NOCTURNA DEMO CHECKOUT\n\n" +
+
+        "Your 60% first-order discount " +
+        "has been applied.\n\n" +
+
+        "This is a demonstration website, " +
+        "so no payment will be processed."
+
+    );
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById("toast");
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add("show");
+
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 2500);
+
+}
+
+</script>
+
+
+</body>
+</html>
